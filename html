@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明日方舟玩家人格测试 - 你是谁？</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00E5FF;
+            --primary-dark: #00B8D4;
+            --secondary: #FF6B35;
+            --accent: #FFD93D;
+            --bg-dark: #0A0E14;
+            --bg-card: #141B24;
+            --bg-card-light: #1C2632;
+            --text: #E8EAED;
+            --text-dim: #8B949E;
+            --border: #2D3748;
+            --success: #4ADE80;
+            --danger: #F87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Effects */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(0, 229, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 107, 53, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 217, 61, 0.04) 0%, transparent 60%);
+        }
+
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(0, 229, 255, 0.5);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+        }
+
+        .subtitle span {
+            color: var(--primary);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .intro-text {
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Noto Sans SC', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0, 229, 255, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .progress-text {
+            color: var(--text-dim);
+        }
+
+        .progress-num {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-card-light);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+
+        /* Question Screen */
+        .question-screen {
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .question-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: var(--primary);
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .question-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: var(--bg-card-light);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .option:hover::before {
+            transform: scaleY(1);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .option.selected::before {
+            transform: scaleY(1);
+        }
+
+        .option-text {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Result Screen */
+        .result-screen {
+            animation: fadeIn 1s ease;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--bg-dark);
+            font-weight: 700;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .result-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .result-subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        .result-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            background: var(--bg-card-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 2px solid var(--border);
+            overflow: hidden;
+        }
+
+        .result-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .result-desc {
+            background: var(--bg-card-light);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            color: var(--text-dim);
+        }
+
+        .result-desc strong {
+            color: var(--primary);
+        }
+
+        /* 趣味内容区域 */
+        .fun-section {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.05) 0%, rgba(255, 107, 0, 0.05) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .fun-section-title {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .fun-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .fun-tag {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--bg-dark);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .fun-catchphrase {
+            font-size: 1.1rem;
+            color: var(--text);
+            font-style: italic;
+        }
+
+        .fun-partner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .fun-partner-emoji {
+            font-size: 1.5rem;
+        }
+
+        .fun-partner-name {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .dimension-results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .dimension-item {
+            background: var(--bg-card-light);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .dimension-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .dimension-bar {
+            height: 8px;
+            background: var(--bg-dark);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .dimension-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .dimension-value {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-restart {
+            background: var(--bg-card-light);
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-restart:hover {
+            border-color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .btn-nav {
+            background: var(--bg-card-light);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 10px 20px;
+        }
+
+        .btn-nav:hover {
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .header {
+                padding: 40px 15px 30px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .question-title {
+                font-size: 1.2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .result-title {
+                font-size: 1.8rem;
+            }
+            
+            .dimension-results {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Screen transitions */
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="grid-lines"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">明日方舟</h1>
+            <p class="subtitle">玩家人格测试 <span>ARKNIGHTS</span></p>
+        </header>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="card start-screen">
+                <p class="intro-text">
+                    30道题，测出你在明日方舟中的玩家人格！<br><br>
+                    你是肝帝还是咸鱼？强度党还是XP党？<br>
+                    你的游戏风格会和哪位干员最像？
+                </p>
+                <button class="btn btn-primary" onclick="startTest()">开始测试</button>
+            </div>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="question-screen" class="screen">
+            <div class="card">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-text">进度</span>
+                        <span class="progress-num"><span id="current-q">1</span> / <span id="total-q">30</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 3.3%"></div>
+                    </div>
+                </div>
+                
+                <div class="question-num" id="q-num">QUESTION 01</div>
+                <h2 class="question-title" id="q-title"></h2>
+                
+                <div class="options" id="options"></div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-nav" id="prev-btn" onclick="prevQuestion()" style="display:none;">← 上一题</button>
+                    <button class="btn btn-nav" id="next-btn" onclick="nextQuestion()">下一题 →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="card result-header">
+                <div class="result-badge">测 试 结 果</div>
+                <h2 class="result-title" id="result-name"></h2>
+                <p class="result-subtitle" id="result-subtitle"></p>
+            </div>
+            
+            <div class="card">
+                <div class="result-image" id="result-emoji"></div>
+                
+                <div class="result-desc" id="result-desc"></div>
+                
+                <!-- 趣味标签区 -->
+                <div class="fun-section" id="fun-tags"></div>
+                
+                <!-- 口头禅区 -->
+                <div class="fun-section" id="fun-catchphrase"></div>
+                
+                <!-- 最佳搭档区 -->
+                <div class="fun-section" id="fun-partner"></div>
+                
+                <div class="dimension-results" id="dimension-results"></div>
+                
+                <div class="like-section" id="like-section" style="text-align:center; margin: 25px 0;">
+                    <button id="like-btn" onclick="likePage()" style="
+                        background: none;
+                        border: 2px solid var(--border);
+                        border-radius: 25px;
+                        padding: 10px 25px;
+                        cursor: pointer;
+                        color: var(--text-dim);
+                        font-size: 0.9rem;
+                        transition: all 0.3s;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                    ">
+                        <span id="like-icon">🤍</span>
+                        <span id="like-text">喜欢这个测试？点个赞吧</span>
+                        <span id="like-count" style="opacity:0.7; font-size:0.85rem;"></span>
+                    </button>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="shareResult()">分享结果</button>
+                    <button class="btn btn-restart" onclick="restartTest()">重新测试</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Screen -->
+        <div id="preview-screen" class="screen">
+            <div class="card">
+                <h2 style="margin-bottom: 20px; text-align: center;">题目预览</h2>
+                <div id="preview-content"></div>
+                <button class="btn btn-primary" onclick="startTest()" style="margin-top: 20px; width: 100%;">开始测试</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p style="font-size: 0.7rem; opacity: 0.4;">
+                © 2026 明日方舟玩家人格测试 | 仅供娱乐
+                <span id="busuanzi_container_site_pv" style="margin-left: 8px;">访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+                <br><span style="opacity:0.6;">交流学习＋：gumount</span>
+            </p>
+        </footer>
+    </div>
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <script>
+        // Questions Data
+        const questions = [
+            {
+                id: 1,
+                title: "你每天登录明日方舟是为了什么？",
+                options: [
+                    "清日常委托，拿满奖励就下线",
+                    "随缘登录，忘了就忘了",
+                    "清理所有体力再睡，0点刷新前一定要清空",
+                    "打卡抽卡，看一眼十连结果就走"
+                ],
+                dimensions: { ganji: 2,强度: 0,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 2,
+                title: "你的剿灭作战通常怎么打？",
+                options: [
+                    "每周必打固定刷钱关，效率至上",
+                    "打满1800玉就行，哪关简单打哪关",
+                    "每次都要换不同作业抄，主打一个尝试",
+                    "剿灭是什么？能吃吗？（根本不打）"
+                ],
+                dimensions: { ganji: 2,强度: 1,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 3,
+                title: "你源石通常怎么用？",
+                options: [
+                    "全部抽卡，强抽限定",
+                    "买皮肤，颜值即正义",
+                    "存着等强力角色，战略性囤积",
+                    "买体力加快进度"
+                ],
+                dimensions: { ganji: 0,强度: 2,社交: 0,理性: 1,领袖: 0 }
+            },
+            {
+                id: 4,
+                title: "基建系统你会怎么安排？",
+                options: [
+                    "243效率最大化，精确计算每个加成",
+                    "随便摆，能产赤金就行",
+                    "研究每个干员的基建技能，精确搭配",
+                    "宿舍拉满，氛围感才是最重要的"
+                ],
+                dimensions: { ganji: 1,强度: 0,社交: 0,理性: 2,领袖: 0 }
+            },
+            {
+                id: 5,
+                title: "每日任务你会：",
+                options: [
+                    "必须全清，强迫症舒适区",
+                    "做几个主要的就行",
+                    "随缘，看到就做",
+                    "每日任务是什么？（根本没注意过）"
+                ],
+                dimensions: { ganji: 3,强度: 0,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 6,
+                title: "活动期间你会：",
+                options: [
+                    "肝满所有奖励，包括EX关卡",
+                    "拿完抽卡资源就走",
+                    "凹一下剧情choices，然后抄作业速通",
+                    "咸鱼，等复刻再打"
+                ],
+                dimensions: { ganji: 2,强度: 0,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 7,
+                title: "看到新干员卡池开放，你会：",
+                options: [
+                    "提前规划资源，必须抽到井",
+                    "看看立绘和技能，强就抽",
+                    "随缘抽，有歪的就好",
+                    "跳过，等下一个"
+                ],
+                dimensions: { ganji: 0,强度: 2,社交: 0,理性: 1,领袖: 0 }
+            },
+            {
+                id: 8,
+                title: "你的干员练度通常：",
+                options: [
+                    "只练主力队，精二90起步",
+                    "够用就行，精英二50够打所有关",
+                    "满潜能满配，极致追求",
+                    "随缘升级开心就好"
+                ],
+                dimensions: { ganji: 1,强度: 2,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 9,
+                title: "推图遇到卡关，你会：",
+                options: [
+                    "反复尝试凹过，凹过去那一刻超爽",
+                    "立刻抄作业，谁的作业最火用谁的",
+                    "自己研究阵容搭配",
+                    "换一套更简单的阵容再试"
+                ],
+                dimensions: { ganji: 1,强度: 1,社交: 0,理性: 2,领袖: 0 }
+            },
+            {
+                id: 10,
+                title: "肉鸽模式你喜欢哪种玩法？",
+                options: [
+                    "整活玩法，重开也要玩指定组合",
+                    "抄作业拿满奖励，稳定上头",
+                    "什么强力抓什么，效率上分",
+                    "纯看随机性，享受意外惊喜"
+                ],
+                dimensions: { ganji: 0,强度: 1,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 11,
+                title: "保全派驻你喜欢：",
+                options: [
+                    "研究最强组合，凹分达人",
+                    "随便摆，主打一个陪伴",
+                    "抄作业，稳定拿奖励",
+                    "很少打，太复杂了"
+                ],
+                dimensions: { ganji: 0,强度: 1,社交: 0,理性: 2,领袖: 0 }
+            },
+            {
+                id: 12,
+                title: "危机合约你通常打多少层？",
+                options: [
+                    "18层起步，冲刺最高层",
+                    "打个12-15层拿完奖励就行",
+                    "抄作业凹个18+",
+                    "咸鱼不打，等好友作业"
+                ],
+                dimensions: { ganji: 2,强度: 2,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 13,
+                title: "推剧情时你对choices的态度是：",
+                options: [
+                    "认真思考每个选项的后果",
+                    "快速选一个，推进度为主",
+                    "查攻略选最佳答案",
+                    "根本不看，跳过对话"
+                ],
+                dimensions: { ganji: 0,强度: 0,社交: 0,理性: 2,领袖: 0 }
+            },
+            {
+                id: 14,
+                title: "面对高压波次你会：",
+                options: [
+                    "反复凹位置，凹出完美阵型",
+                    "直接借好友的幻神干员",
+                    "换成更稳的阵容重试",
+                    "抄作业，学习别人的思路"
+                ],
+                dimensions: { ganji: 1,强度: 1,社交: 1,理性: 1,领袖: 0 }
+            },
+            {
+                id: 15,
+                title: "你更喜欢哪种队伍配置？",
+                options: [
+                    "国家队，稳扎稳打",
+                    "体系队，特定组合有奇效",
+                    "暴力队，输出就是最好的防御",
+                    "娱乐队，整活最重要"
+                ],
+                dimensions: { ganji: 0,强度: 2,社交: 0,理性: 1,领袖: 0 }
+            },
+            {
+                id: 16,
+                title: "打BOSS关卡你会：",
+                options: [
+                    "研究机制凹输出极限",
+                    "抄作业，学习打法",
+                    "多试几次总会过的",
+                    "借好友的轮椅角色（强力干员）"
+                ],
+                dimensions: { ganji: 0,强度: 1,社交: 2,理性: 1,领袖: 0 }
+            },
+            {
+                id: 17,
+                title: "你会看攻略/作业吗？",
+                options: [
+                    "必看，只看最高效的",
+                    "卡关了才看",
+                    "根本不看，自己研究",
+                    "什么作业？用手打"
+                ],
+                dimensions: { ganji: 0,强度: 0,社交: 2,理性: 2,领袖: 0 }
+            },
+            {
+                id: 18,
+                title: "你在游戏里好友多吗？",
+                options: [
+                    "加满，互刷信赖",
+                    "有几个常借的好友就行",
+                    "随缘加，主打一个陪伴",
+                    "不加好友，借干员找路人"
+                ],
+                dimensions: { ganji: 0,强度: 0,社交: 3,理性: 0,领袖: 0 }
+            },
+            {
+                id: 19,
+                title: "你会氪金吗？",
+                options: [
+                    "氪爆，限定一个不落",
+                    "月卡+偶尔大月卡",
+                    "绝不氪金，白嫖到底",
+                    "看心情，偶尔冲动消费"
+                ],
+                dimensions: { ganji: 0,强度: 1,社交: 0,理性: 1,领袖: 0 }
+            },
+            {
+                id: 20,
+                title: "抽卡歪了/沉船了你会：",
+                options: [
+                    "心态炸裂，然后继续抽",
+                    "冷静分析下一井要多少",
+                    "发帖吐槽，顺便抽个十连",
+                    "习以为常，习惯就好"
+                ],
+                dimensions: { ganji: 0,强度: 0,社交: 2,理性: 2,领袖: 0 }
+            },
+            {
+                id: 21,
+                title: "你会看游戏的二创/同人内容吗？",
+                options: [
+                    "天天刷，粮不够吃",
+                    "偶尔看看有意思的",
+                    "完全不看，专注游戏",
+                    "只看官方的"
+                ],
+                dimensions: { ganji: 0,强度: 0,社交: 2,理性: 0,领袖: 0 }
+            },
+            {
+                id: 22,
+                title: "你对游戏官方：",
+                options: [
+                    "密切关注，每次更新都研究",
+                    "看看公告了解活动",
+                    "佛系关注，推送才看",
+                    "根本不关注"
+                ],
+                dimensions: { ganji: 0,强度: 0,社交: 1,理性: 1,领袖: 0 }
+            },
+            {
+                id: 23,
+                title: "游戏里你最看重什么？",
+                options: [
+                    "强度，强度即一切",
+                    "立绘，颜值即正义",
+                    "剧情，人物塑造最重要",
+                    "玩法，机制有趣才行"
+                ],
+                dimensions: { ganji: 0,强度: 3,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 24,
+                title: "你会因为什么afk（退坑）？",
+                options: [
+                    "没有任何能让我退坑，除非关服",
+                    "抽卡太非，失望透顶",
+                    "没时间肝了",
+                    "出更喜欢的游戏了"
+                ],
+                dimensions: { ganji: 0,强度: 1,社交: 0,理性: 1,领袖: 0 }
+            },
+            {
+                id: 25,
+                title: "你买皮肤/周边时更看重？",
+                options: [
+                    "强度（限定皮才有用）",
+                    "立绘（好看就行）",
+                    "特效（要有排面）",
+                    "根本不买"
+                ],
+                dimensions: { ganji: 0,强度: 2,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 26,
+                title: "你对「刷理智药」这件事的态度是：",
+                options: [
+                    "每天必清，体力不能浪费",
+                    "偶尔用用，不用白不用",
+                    "根本不用，咸鱼玩家",
+                    "活动期间才用"
+                ],
+                dimensions: { ganji: 3,强度: 0,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 27,
+                title: "游戏更新后你会第一时间？",
+                options: [
+                    "肝新活动，拿满奖励",
+                    "看更新公告，了解内容",
+                    "刷论坛看评价",
+                    "等几天再说"
+                ],
+                dimensions: { ganji: 3,强度: 0,社交: 1,理性: 0,领袖: 0 }
+            },
+            {
+                id: 28,
+                title: "抽卡时你会：",
+                options: [
+                    "单抽十连看心情",
+                    "玄学抽卡，卡点/方位/bgm",
+                    "直接十连，简洁明了",
+                    "截图抽卡，存好运"
+                ],
+                dimensions: { ganji: 0,强度: 0,社交: 0,理性: 1,领袖: 0 }
+            },
+            {
+                id: 29,
+                title: "你最想让哪个干员出皮肤？",
+                options: [
+                    "厨的角色，必须安排",
+                    "根本没所谓",
+                    "越贵越好，越华丽越好",
+                    "已经有喜欢的了"
+                ],
+                dimensions: { ganji: 0,强度: 1,社交: 0,理性: 0,领袖: 0 }
+            },
+            {
+                id: 30,
+                title: "最后，你玩明日方舟多久了？",
+                options: [
+                    "开服老玩家，骨灰级",
+                    "一两年，核心玩家",
+                    "半年到一年，休闲玩家",
+                    "刚入坑不久"
+                ],
+                dimensions: { ganji: 1,强度: 0,社交: 0,理性: 0,领袖: 0 }
+            }
+        ];
+
+        // Characters Data - 10个角色，3个低概率
+        const characters = {
+            "阿米娅": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewuMxU.png' alt='阿米娅'>",
+                subtitle: "温柔领袖型",
+                weight: 1.0,
+                desc: `你是阿米娅型的玩家！作为罗德岛的领袖，阿米娅温柔而坚定，始终承担着不该由她一个人扛的重任。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你对待游戏认真负责，会认真对待每一个选项，思考每一个决定的后果。日常任务必清，活动奖励拿满，你是典型的「完美主义者」。你享受把一切都安排得井井有条的感觉。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 极度认真细心，追求完美体验<br>
+                • 有强烈的责任感，使命感爆棚<br>
+                • 重情重义，对喜欢的角色会一直厨下去<br>
+                • 天生领袖气质，喜欢带动周围的人<br>
+                • 善于思考，做决定前会权衡利弊<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                有时候会给自己太大压力，什么都想要做到最好。偶尔要学会放松，游戏毕竟是为了快乐，不需要每件事都追求完美。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                试着把「完美」的标准降低一点，享受过程比追求结果更有意义。你很适合收集全图鉴、完成所有成就。但也要记得，偶尔的失误也是游戏的一部分。你是团队里最可靠的那个人，但也要学会依赖别人。`,
+                dimensions: { ganji: 85,强度: 50,社交: 70,理性: 75,领袖: 90 }
+            },
+            "银灰": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewuGZ9.png' alt='银灰'>",
+                subtitle: "冷静策略型",
+                weight: 1.0,
+                desc: `你是银灰型的玩家！作为喀兰贸易的总裁，银灰冷静、克制、运筹帷幄，永远在幕后掌控一切。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏讲究策略，不冲动、不盲从，每一步都有周全考虑。抄作业但要抄最效率的，抽卡但要有战略规划。永远在做之前先想好最优解，你的理性是你的武器。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 极度理性，很少被情绪左右决策<br>
+                • 效率至上，用最少资源做最多事<br>
+                • 独立自强，一个人也能玩得很好<br>
+                • 看得长远，会规划未来的资源使用<br>
+                • 冷静分析，理解游戏机制比谁都透彻<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                有时候会显得过于冷漠，错过游戏的一些乐趣。太理性可能会让你错过一些「冲动」的快乐，适当的放飞自我也是一种体验。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                试着偶尔跟随直觉做一些「无意义」的事，比如抽一个喜欢的角色而不是最强的。你会很适合玩需要长期规划的玩法，比如资源管理、box深度培养等。`,
+                dimensions: { ganji: 60,强度: 85,社交: 30,理性: 95,领袖: 75 }
+            },
+            "凯尔希": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewuuGV.png' alt='凯尔希'>",
+                subtitle: "理性幕后型",
+                weight: 0.6,
+                desc: `你是凯尔希型的玩家！作为罗德岛的CEO，凯尔希理性到近乎冷酷，永远在幕后默默守护一切。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏同样冷静，不会被立绘迷惑，只看强度和实战表现。抽卡只看强不强，作业只抄最高效的，你是典型的「强度党」，数据是你的信仰。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 极度理性分析，不会被XP干扰判断<br>
+                • 追求极致效率，永远用最快方式通关<br>
+                • 看得通透，理解游戏底层机制<br>
+                • 独立强大，一个人也能玩得很好<br>
+                • 冷静沉着，遇到问题不会慌<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                可能会错过很多游戏的乐趣，有时候也需要放松一下。过于追求强度可能会导致焦虑，而且可能会让人觉得冷漠。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                试着偶尔放松标准，体验一些「无用」但有趣的玩法。你会是危机合约和剿灭的高效玩家，但也要记得，游戏的乐趣不仅仅在于通关。`,
+                dimensions: { ganji: 70,强度: 95,社交: 20,理性: 100,领袖: 85 }
+            },
+            "史尔特尔": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewQMxf.png' alt='史尔特尔'>",
+                subtitle: "极致强大型",
+                weight: 0.7,
+                desc: `你是史尔特尔型的玩家！萨卡兹的炎魔，强大到不需要解释，一切靠实力说话。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏同样追求极致输出，队伍里必须带最强的干员，打BOSS一定要凹最高伤害。你的口头禅是「伤害不够」，永远在追求更高更强。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 追求极致，永远想变得更强<br>
+                • 实力说话，用操作证明自己<br>
+                • 有资本骄傲，你的强度是真实的<br>
+                • 不服就干，有挑战就正面刚<br>
+                • 目标明确知道自己要什么<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                说话可能不太好听，有时候会显得冷漠。追求强度是好事，但也要尊重别人的玩法。每个玩家都有自己的快乐方式。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                你是天生的凹分选手！危机合约、联锁竞速都是你的舞台。试着把这份强大分享给队友吧，你会发现帮助别人变强也是另一种快乐。`,
+                dimensions: { ganji: 65,强度: 100,社交: 25,理性: 70,领袖: 40 }
+            },
+            "能天使": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewulMF.png' alt='能天使'>",
+                subtitle: "乐天开朗型",
+                weight: 1.0,
+                desc: `你是能天使型的玩家！企鹅物流的开心果，永远充满活力，把快乐传递给每一个人。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏同样轻松愉快，不追求极致，开心就好。日常做做、活动打打、抽卡随缘，你是典型的「休闲派」。你的游戏目的很简单：快乐就完事了。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 永远乐观，不会因为游戏生气<br>
+                • 社交达人，喜欢和朋友一起玩<br>
+                • 包容性强，尊重各种玩法<br>
+                • 氛围maker，有你在就很开心<br>
+                • 心态超好，什么都能看得开<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                可能有时候会显得不够上进，错过一些需要肝的奖励。但快乐才是最重要的！有时候也可以尝试追求一下目标。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                你的存在让游戏变得更加美好！你很适合和好友一起联机玩，分享快乐是最大的快乐。偶尔也可以试着定个小目标，体验一下达成的成就感。`,
+                dimensions: { ganji: 45,强度: 55,社交: 95,理性: 35,领袖: 25 }
+            },
+            "德克萨斯": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewue5q.png' alt='德克萨斯'>",
+                subtitle: "高冷社恐型",
+                weight: 1.0,
+                desc: `你是德克萨斯型的玩家！企鹅物流的王牌干员，表面高冷，实际上是社恐晚期患者。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏同样安静独立，不爱加好友，不爱聊天，借干员都是找路人。你是典型的「独狼派」，享受一个人的游戏时光。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 极度独立，一个人也能玩得很好<br>
+                • 效率至上，不浪费时间社交<br>
+                • 实力靠谱，靠谱的代名词<br>
+                • 安静专注，不会被外界干扰<br>
+                • 沉默寡言，但关键时刻靠得住<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                可能显得太冷漠，让想和你交朋友的人望而却步。其实你只是不知道怎么表达而已，有时候打开心扉会发现新世界。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                你的独立是很珍贵的品质！试着偶尔接受别人的帮助，你会发现信任也是种快乐。你是那种默默变强的人，不需要别人的认可，自己知道自己在进步就好。`,
+                dimensions: { ganji: 55,强度: 80,社交: 15,理性: 85,领袖: 45 }
+            },
+            "W": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewunP0.png' alt='W'>",
+                subtitle: "混沌整活型",
+                weight: 1.0,
+                desc: `你是W型的玩家！雇佣兵W永远在混乱中寻找乐趣，做事全凭心情，高兴就好。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏同样随心所欲，不被规则束缚，整活才是王道。抽卡歪了也无所谓，作业抄最整活的，队伍选最欢乐的。你是娱乐至上的代表。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 快乐至上，不会被游戏绑架<br>
+                • 创意无限，总有奇怪的玩法<br>
+                • 心态超好，很少会因为游戏生气<br>
+                • 幽默感强，给周围人带来快乐<br>
+                • 打破常规，不走寻常路<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                可能会错过一些需要认真打的奖励，有时候太随性可能会落后进度。但这就是你的生活方式，开心最重要！<br><br>
+                <strong>💡 发展建议：</strong><br>
+                保持这份快乐！你很适合玩肉鸽整活和各种娱乐模式。开心才是游戏的真谛，你是那种给周围人带来欢笑的类型。`,
+                dimensions: { ganji: 30,强度: 60,社交: 75,理性: 40,领袖: 30 }
+            },
+            "陈": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewu3qJ.png' alt='陈'>",
+                subtitle: "正义热血型",
+                weight: 1.0,
+                desc: `你是陈型的玩家！近卫局长陈晖洁，正义感爆棚，做事雷厉风行，永远冲在最前面。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏同样充满热血，遇到卡关会反复尝试凹过去，活动期间肝满所有奖励。不服输是你最大的特点，你相信只要努力就没有过不去的关。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 永不放弃，凹关也要凹过去<br>
+                • 有正义感，看不惯不公平的事<br>
+                • 行动力强，说干就干<br>
+                • 负责任，对自己的选择负责<br>
+                • 热血激情，永远充满动力<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                有时候会过于冲动，不愿意求助。固执己见可能会浪费很多时间在不必要的凹关上，适当的时候要学会变通。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                适当借用好友的强力干员不是丢人的事。你很适合打危机合约冲层和完成高难挑战，你的热血是最珍贵的品质！`,
+                dimensions: { ganji: 80,强度: 75,社交: 60,理性: 65,领袖: 70 }
+            },
+            "森蚺": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewu1r4.png' alt='森蚺'>",
+                subtitle: "狂热科研型",
+                weight: 0.8,
+                desc: `你是森蚺型的玩家！维多利亚的蒸汽师，对源石技艺有着近乎疯狂的执着。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏同样充满研究精神，会仔细分析每个干员的机制，研究每个关卡的打法。你的乐趣在于破解游戏的每一个细节。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 研究精神，喜欢搞懂原理<br>
+                • 追求效率，永远在优化<br>
+                • 耐心惊人，能重复刷很多遍<br>
+                • 知识渊博，理解游戏机制深<br>
+                • 专注认真，沉浸在自己的世界里<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                有时候会陷入过度研究，忘记了游戏的初衷是快乐。适当也要放松一下，享受纯粹的游戏乐趣。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                你是天生的攻略作者！你很适合研究高难度关卡的最优解，分享你的研究成果吧。你会发现，把知识分享出去比独自研究更有成就感。`,
+                dimensions: { ganji: 70,强度: 75,社交: 20,理性: 90,领袖: 50 }
+            },
+            "泥岩": {
+                emoji: "<img src='https://s41.ax1x.com/2026/04/10/pewQlM8.png' alt='泥岩'>",
+                subtitle: "害羞内敛型",
+                weight: 1.0,
+                desc: `你是泥岩型的玩家！卡兹戴尔的武装重症患者，表面害羞内向，实际上比任何人都要坚强。<br><br>
+                <strong>🎮 游戏风格分析：</strong><br>
+                你玩游戏同样低调，不爱炫耀，不追求榜单，默默自己喜欢的就好。你是典型的「内敛派」，有自己的小世界。<br><br>
+                <strong>✨ 你的核心特质：</strong><br>
+                • 内心坚强，能承受很大压力<br>
+                • 低调可靠，不会到处炫耀<br>
+                • 细腻敏感，能注意到细节<br>
+                • 专一执着，喜欢就会一直喜欢<br>
+                • 沉默但可靠，行动说明一切<br><br>
+                <strong>⚠️ 你的小缺点：</strong><br>
+                可能显得太内敛，错过了很多社交的机会。试着打开心扉，你会发现很多人想了解你，你的内在比你想的更有魅力。<br><br>
+                <strong>💡 发展建议：</strong><br>
+                你是宝藏玩家！虽然不张扬，但你的内涵很丰富。试着分享你的想法，你会发现被理解的感觉很好。你是那种慢慢相处才能发现优点的人。`,
+                dimensions: { ganji: 50,强度: 70,社交: 25,理性: 65,领袖: 35 }
+            }
+        };
+
+        // Game state
+        let currentQuestion = 0;
+        let answers = [];
+        let dimensions = { ganji: 0, 强度: 0, 社交: 0, 理性: 0, 领袖: 0 };
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function startTest() {
+            currentQuestion = 0;
+            answers = [];
+            dimensions = { ganji: 0, 强度: 0, 社交: 0, 理性: 0, 领袖: 0 };
+            showScreen('question-screen');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('total-q').textContent = questions.length;
+            document.getElementById('progress-fill').style.width = ((currentQuestion + 1) / questions.length * 100) + '%';
+            document.getElementById('q-num').textContent = 'QUESTION ' + String(currentQuestion + 1).padStart(2, '0');
+            document.getElementById('q-title').textContent = q.title;
+            
+            const optionsEl = document.getElementById('options');
+            optionsEl.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.textContent = opt;
+                div.onclick = () => selectOption(idx);
+                
+                // 如果这道题已经答过，显示选中状态
+                if (answers[currentQuestion] === idx) {
+                    div.classList.add('selected');
+                }
+                
+                optionsEl.appendChild(div);
+            });
+            
+            // 更新导航按钮
+            document.getElementById('prev-btn').style.display = currentQuestion > 0 ? 'block' : 'none';
+            document.getElementById('next-btn').style.display = answers[currentQuestion] !== undefined ? 'block' : 'none';
+        }
+
+        function selectOption(idx) {
+            // 保存/更新答案
+            answers[currentQuestion] = idx;
+            
+            // Update dimensions - 先减去旧的，再加上新的
+            const q = questions[currentQuestion];
+            const dim = q.dimensions;
+            
+            // 计算新选择的分数
+            let newScores = {};
+            if (dim.ganji) newScores.ganji = (idx === 0 ? 3 : idx === 1 ? 0 : idx === 2 ? 2 : 0);
+            if (dim.强度) newScores.强度 = (idx === 0 ? 3 : idx === 1 ? 2 : idx === 2 ? 1 : 0);
+            if (dim.社交) newScores.社交 = (idx === 0 ? 3 : idx === 1 ? 2 : idx === 2 ? 1 : 0);
+            if (dim.理性) newScores.理性 = (idx === 0 ? 2 : idx === 1 ? 0 : idx === 2 ? 3 : 1);
+            if (dim.领袖) newScores.领袖 = (idx === 0 ? 3 : idx === 1 ? 1 : idx === 2 ? 2 : 0);
+            
+            // 应用分数
+            for (const [key, val] of Object.entries(newScores)) {
+                dimensions[key] += val;
+            }
+            
+            // Move to next question
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                // 撤销当前题的分数
+                const q = questions[currentQuestion];
+                const dim = q.dimensions;
+                const oldIdx = answers[currentQuestion];
+                
+                if (oldIdx !== undefined) {
+                    if (dim.ganji) dimensions.ganji -= (oldIdx === 0 ? 3 : oldIdx === 1 ? 0 : oldIdx === 2 ? 2 : 0);
+                    if (dim.强度) dimensions.强度 -= (oldIdx === 0 ? 3 : oldIdx === 1 ? 2 : oldIdx === 2 ? 1 : 0);
+                    if (dim.社交) dimensions.社交 -= (oldIdx === 0 ? 3 : oldIdx === 1 ? 2 : oldIdx === 2 ? 1 : 0);
+                    if (dim.理性) dimensions.理性 -= (oldIdx === 0 ? 2 : oldIdx === 1 ? 0 : oldIdx === 2 ? 3 : 1);
+                    if (dim.领袖) dimensions.领袖 -= (oldIdx === 0 ? 3 : oldIdx === 1 ? 1 : oldIdx === 2 ? 2 : 0);
+                }
+                
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            // 确认当前题已答
+            if (answers[currentQuestion] !== undefined) {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }
+        }
+
+        function calculateResult() {
+            // Normalize dimensions to 0-100
+            const maxScores = {
+                ganji: 30 * 3,
+                强度: 30 * 3,
+                社交: 30 * 3,
+                理性: 30 * 3,
+                领袖: 30 * 3
+            };
+            
+            const norm = {
+                ganji: Math.round((dimensions.ganji / maxScores.ganji) * 100),
+                强度: Math.round((dimensions.强度 / maxScores.强度) * 100),
+                社交: Math.round((dimensions.社交 / maxScores.社交) * 100),
+                理性: Math.round((dimensions.理性 / maxScores.理性) * 100),
+                领袖: Math.round((dimensions.领袖 / maxScores.领袖) * 100)
+            };
+            
+            // 计算每个角色与用户风格的相似度
+            let scores = [];
+            
+            for (const [name, char] of Object.entries(characters)) {
+                // 计算与该角色典型维度的相似度
+                let similarity = 0;
+                
+                // 肝度匹配
+                if (Math.abs(norm.ganji - char.dimensions.ganji) < 20) {
+                    similarity += (20 - Math.abs(norm.ganji - char.dimensions.ganji)) / 20 * 30;
+                }
+                
+                // 强度匹配
+                if (Math.abs(norm.强度 - char.dimensions.强度) < 20) {
+                    similarity += (20 - Math.abs(norm.强度 - char.dimensions.强度)) / 20 * 25;
+                }
+                
+                // 社交匹配
+                if (Math.abs(norm.社交 - char.dimensions.社交) < 20) {
+                    similarity += (20 - Math.abs(norm.社交 - char.dimensions.社交)) / 20 * 20;
+                }
+                
+                // 理性匹配
+                if (Math.abs(norm.理性 - char.dimensions.理性) < 20) {
+                    similarity += (20 - Math.abs(norm.理性 - char.dimensions.理性)) / 20 * 15;
+                }
+                
+                // 领袖匹配
+                if (Math.abs(norm.领袖 - char.dimensions.领袖) < 20) {
+                    similarity += (20 - Math.abs(norm.领袖 - char.dimensions.领袖)) / 20 * 10;
+                }
+                
+                // 应用权重（低权重角色更难被选中）
+                const finalScore = similarity * (char.weight || 1.0);
+                
+                scores.push({ name, score: finalScore, weight: char.weight || 1.0 });
+            }
+            
+            // 排序并选择最匹配的角色
+            scores.sort((a, b) => b.score - a.score);
+            
+            // 从前3名中随机选择，增加随机性
+            const top3 = scores.slice(0, 3);
+            const randomIndex = Math.floor(Math.random() * top3.length);
+            const charKey = top3[randomIndex].name;
+            
+            return { key: charKey, scores: norm };
+        }
+
+        function showResult() {
+            const { key, scores } = calculateResult();
+            const char = characters[key];
+            
+            document.getElementById('result-name').textContent = key;
+            document.getElementById('result-subtitle').textContent = char.subtitle;
+            document.getElementById('result-emoji').innerHTML = char.emoji;
+            document.getElementById('result-desc').innerHTML = char.desc;
+            
+            // 生成趣味标签
+            const tags = [];
+            if (scores.ganji >= 70) tags.push('肝帝');
+            if (scores.ganji <= 30) tags.push('咸鱼');
+            if (scores.强度 >= 70) tags.push('强度党');
+            if (scores.社交 >= 70) tags.push('社交达人');
+            if (scores.理性 >= 70) tags.push('理性派');
+            if (scores.领袖 >= 70) tags.push('领袖气质');
+            if (scores.ganji >= 50 && scores.强度 >= 50) tags.push('全能选手');
+            if (scores.社交 >= 50 && scores.理性 <= 50) tags.push('快乐玩家');
+            
+            const tagsContainer = document.getElementById('fun-tags');
+            if (tags.length > 0) {
+                tagsContainer.innerHTML = `
+                    <div class="fun-section-title">🏷️ 玩家标签</div>
+                    <div class="fun-tags">${tags.map(t => `<span class="fun-tag">${t}</span>`).join('')}</div>
+                `;
+            } else {
+                tagsContainer.innerHTML = '';
+            }
+            
+            // 生成口头禅
+            const catchphrases = {
+                '阿米娅': '博士，我会一直陪在你身边...还有罗德岛！',
+                '银灰': '合作愉快。希望你能做出正确的选择。',
+                '凯尔希': 'M3 monitor complete. 这就是理性的判断。',
+                '史尔特尔': '莱瓦汀还不够强力...再强化一下。',
+                '能天使': '啊哈！今天也要元气满满！',
+                '德克萨斯': '......（沉默是金）',
+                'W': '管他呢，开心最重要！',
+                '陈': '犹豫就会败北！果断就会白给！...不对',
+                '森蚺': '研究完成！让我再算一组数据...',
+                '泥岩': '......你想听我唱歌吗？'
+            };
+            
+            const cpContainer = document.getElementById('fun-catchphrase');
+            cpContainer.innerHTML = `
+                <div class="fun-section-title">💬 你的方舟宣言</div>
+                <div class="fun-catchphrase">"${catchphrases[key] || '我会成为像' + key + '一样的玩家！'}"</div>
+            `;
+            
+            // 生成最佳搭档
+            const partners = {
+                '阿米娅': { name: '凯尔希', emoji: '👑' },
+                '银灰': { name: '初雪', emoji: '❄️' },
+                '凯尔希': { name: '阿米娅', emoji: '🐰' },
+                '史尔特尔': { name: 'W', emoji: '💣' },
+                '能天使': { name: '德克萨斯', emoji: '🐈‍⬛' },
+                '德克萨斯': { name: '能天使', emoji: '☀️' },
+                'W': { name: '史尔特尔', emoji: '🔥' },
+                '陈': { name: '银灰', emoji: '🎭' },
+                '森蚺': { name: '泥岩', emoji: '🛡️' },
+                '泥岩': { name: '森蚺', emoji: '🔬' }
+            };
+            
+            const partnerContainer = document.getElementById('fun-partner');
+            const partner = partners[key];
+            partnerContainer.innerHTML = `
+                <div class="fun-section-title">❤️ 最佳搭档</div>
+                <div class="fun-partner">
+                    <span class="fun-partner-emoji">${partner.emoji}</span>
+                    <span class="fun-partner-name">${partner.name}</span>
+                </div>
+            `;
+            
+            // Show dimension bars
+            const dimContainer = document.getElementById('dimension-results');
+            dimContainer.innerHTML = '';
+            
+            const dimLabels = {
+                ganji: '肝度',
+                强度: '强度',
+                社交: '社交',
+                理性: '理性',
+                领袖: '领袖'
+            };
+            
+            for (const [dim, label] of Object.entries(dimLabels)) {
+                const item = document.createElement('div');
+                item.className = 'dimension-item';
+                item.innerHTML = `
+                    <div class="dimension-label">${label}</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${scores[dim]}%"></div>
+                    </div>
+                    <div class="dimension-value">${scores[dim]}%</div>
+                `;
+                dimContainer.appendChild(item);
+            }
+            
+            showScreen('result-screen');
+            initLikeButton();
+        }
+
+        function restartTest() {
+            startTest();
+        }
+
+        function shareResult() {
+            const name = document.getElementById('result-name').textContent;
+            const text = `我是明日方舟${name}型玩家！测一测你是谁？`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '明日方舟玩家人格测试',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text + ' ' + window.location.href);
+                alert('链接已复制到剪贴板！');
+            }
+        }
+
+        // ========== 点赞功能 ==========
+        const LIKED_KEY = 'arkmbti_liked';
+        const LIKE_API = 'https://api.counterapi.dev/v1/arknights-mbti-likes/total';
+
+        async function getLikeCount() {
+            try {
+                const res = await fetch(LIKE_API);
+                const data = await res.json();
+                return data.count || 0;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function likePage() {
+            if (localStorage.getItem(LIKED_KEY)) return;
+            localStorage.setItem(LIKED_KEY, 'true');
+            
+            const btn = document.getElementById('like-btn');
+            const icon = document.getElementById('like-icon');
+            const text = document.getElementById('like-text');
+            
+            // 立即更新UI
+            icon.textContent = '❤️';
+            text.textContent = '感谢支持！';
+            btn.style.borderColor = '#ff6b9d';
+            btn.style.color = '#ff6b9d';
+            btn.style.cursor = 'default';
+            
+            // 发送到计数器
+            try {
+                const res = await fetch(LIKE_API + '/up');
+                const data = await res.json();
+                document.getElementById('like-count').textContent = data.count;
+            } catch (e) {
+                // 即使API失败，本地状态已更新
+            }
+        }
+
+        async function initLikeButton() {
+            const hasLiked = localStorage.getItem(LIKED_KEY);
+            const icon = document.getElementById('like-icon');
+            const text = document.getElementById('like-text');
+            const countEl = document.getElementById('like-count');
+            
+            if (hasLiked) {
+                icon.textContent = '❤️';
+                text.textContent = '已点赞';
+                document.getElementById('like-btn').style.borderColor = '#ff6b9d';
+                document.getElementById('like-btn').style.color = '#ff6b9d';
+                document.getElementById('like-btn').style.cursor = 'default';
+            }
+            
+            const count = await getLikeCount();
+            if (count !== null) {
+                countEl.textContent = count;
+            }
+        }
+
+        // 点赞按钮悬停效果
+        document.addEventListener('DOMContentLoaded', () => {
+            showScreen('start-screen');
+            
+            const likeBtn = document.getElementById('like-btn');
+            if (likeBtn && !localStorage.getItem(LIKED_KEY)) {
+                likeBtn.addEventListener('mouseenter', () => {
+                    likeBtn.style.borderColor = '#ff6b9d';
+                    likeBtn.style.color = '#ff6b9d';
+                    document.getElementById('like-icon').textContent = '💖';
+                });
+                likeBtn.addEventListener('mouseleave', () => {
+                    likeBtn.style.borderColor = 'var(--border)';
+                    likeBtn.style.color = 'var(--text-dim)';
+                    document.getElementById('like-icon').textContent = '🤍';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
